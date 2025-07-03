@@ -19,9 +19,16 @@ class User extends Authenticatable
      */
     protected $fillable = [
         'name',
+        'id_user',
         'email',
+        'dmail_verified_at',
         'password',
-        'role'
+        //'remember_token',
+        'created_by',
+        'updated_by',
+        'empresa_id',
+        'is_active',
+        ''
     ];
 
     /**
