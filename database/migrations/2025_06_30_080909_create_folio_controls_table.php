@@ -17,8 +17,8 @@ class CreateFolioControlsTable extends Migration
             $table->id();
             $table->string('nombre_tabla_referencia');
             $table->integer('ultimo_id_consecutivo');
-            $table->string('descripcion');
-            $table->integer('empresa_id');
+            $table->text('descripcion');
+            $table->foreignId('empresa_id')->constrained('empresas');
             $table->boolean('is_active')->default(true);
             $table->timestamps();
         });

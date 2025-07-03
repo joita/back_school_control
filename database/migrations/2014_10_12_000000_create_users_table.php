@@ -23,7 +23,8 @@ class CreateUsersTable extends Migration
             $table->rememberToken();
             $table->unsignedBigInteger('created_by')->nullable();
             $table->unsignedBigInteger('updated_by')->nullable();
-            $table->integer('empresa_id');
+            //$table->integer('empresa_id');
+            $table->foreignId('empresa_id')->constrained('empresas');
             $table->boolean('is_active')->default(true);
             // Clave foránea
             //$table->foreign('empresa_id')->references('id')->on('empresas')->onDelete('cascade');
