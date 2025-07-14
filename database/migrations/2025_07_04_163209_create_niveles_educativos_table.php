@@ -20,6 +20,7 @@ class CreateNivelesEducativosTable extends Migration
             $table->text('descripcion')->nullable();
             $table->unsignedBigInteger('created_by')->nullable();
             $table->unsignedBigInteger('updated_by')->nullable();
+            $table->foreignId('empresa_id')->constrained('empresas');
             $table->boolean('is_active')->default(true);
             $table->timestamps();
         });

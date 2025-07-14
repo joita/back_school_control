@@ -15,12 +15,17 @@ class CreateCalificacionesTable extends Migration
     {
         Schema::create('calificaciones', function (Blueprint $table) {
             $table->id();
+            $table->integer('id_calificacion'); //id que visualiza el cliente
             $table->foreignId('estudiante_id')->constrained('estudiantes')->onDelete('restrict');
             $table->foreignId('materia_id')->constrained('materias')->onDelete('restrict');
             //$table->foreignId('periodo_id')->constrained('periodos')->onDelete('restrict');
             $table->decimal('calificacion', 5, 2);
             $table->text('observaciones')->nullable();
             $table->date('fecha')->nullable();
+            $table->unsignedBigInteger('created_by')->nullable();
+            $table->unsignedBigInteger('updated_by')->nullable();
+            $table->foreignId('empresa_id')->constrained('empresas');
+            $table->boolean('is_active')->default(true);
             $table->timestamps();
         });
     }
