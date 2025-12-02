@@ -22,10 +22,10 @@ class CreateMateriasTable extends Migration
             $table->enum('tipo', ['materia', 'curso']);
             $table->integer('creditos'); 
             $table->unsignedTinyInteger('semestre');
-            $table->foreignId('empresa_id')->constrained('empresas');
             $table->foreignId('plan_estudios_id')->constrained('plan_estudios');
             $table->unsignedBigInteger('created_by')->nullable();
             $table->unsignedBigInteger('updated_by')->nullable();
+            $table->foreignId('empresa_id')->constrained('empresas');
             $table->boolean('is_active')->default(true);
             $table->timestamps();
         });
