@@ -19,7 +19,7 @@ class Docente extends Model
         'curp',
         'nss',
         'cedula_profesional',
-        'empresa_id'.
+        'empresa_id',
         'is_active',
         'created_by',
         'updated_by'

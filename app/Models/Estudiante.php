@@ -11,12 +11,13 @@ class Estudiante extends Model
     protected $fillable = [
         'id_estudiante', //depende de la tabla foleadora
         'matricula',
+        'curp',
         'primer_nombre',
-        'segundo_nombre',
         'apellido_paterno',
         'apellido_materno',
-        'empresa_id'.
+        'empresa_id',
         'is_active',
+        'grado_id',
         'created_by',
         'updated_by'
     ];

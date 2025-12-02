@@ -4,6 +4,10 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\API\AuthController;
 use App\Http\Controllers\API\UserController;
+use App\Http\Controllers\API\EstudianteController;
+use App\Http\Controllers\API\DocentesController;
+use App\Http\Controllers\API\GradosController;
+use App\Http\Controllers\API\NivelesController;
 use App\Models\User;
 /*
 |--------------------------------------------------------------------------
@@ -37,5 +41,8 @@ Route::middleware('auth:sanctum')->group(function () {
 
 Route::middleware('auth:sanctum')->group(function () {
     Route::apiResource('users', UserController::class);
+    Route::apiResource('estudiantes', EstudianteController::class);
+    Route::apiResource('docentes', DocentesController::class);
+    Route::apiResource('grados', GradosController::class);
+    Route::apiResource('niveles', NivelesController::class);
 });
-
