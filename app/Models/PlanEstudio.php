@@ -9,7 +9,7 @@ class PlanEstudio extends Model
 {
     use HasFactory;
     protected $fillable = [
-        'id_plan_estudios',
+        'id_plan_estudio',
         'nombre',
         'clave',
         'descripcion',

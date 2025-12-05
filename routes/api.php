@@ -8,6 +8,9 @@ use App\Http\Controllers\API\EstudianteController;
 use App\Http\Controllers\API\DocentesController;
 use App\Http\Controllers\API\GradosController;
 use App\Http\Controllers\API\NivelesController;
+use App\Http\Controllers\API\MateriasController;
+use App\Http\Controllers\API\PlanesController;
+use App\Http\Controllers\API\EmpresasController;
 use App\Models\User;
 /*
 |--------------------------------------------------------------------------
@@ -45,4 +48,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::apiResource('docentes', DocentesController::class);
     Route::apiResource('grados', GradosController::class);
     Route::apiResource('niveles', NivelesController::class);
+    Route::apiResource('materias', MateriasController::class);
+    Route::apiResource('planes', PlanesController::class);
+    Route::apiResource('empresas', EmpresasController::class);
 });
