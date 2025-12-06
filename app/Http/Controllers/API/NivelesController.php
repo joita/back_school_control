@@ -1,31 +1,32 @@
 <?php
-namespace app\Http\Controllers\API;
+namespace App\Http\Controllers\API;
 use App\Http\Controllers\Controller;
-use App\Models\NivelesEducativos as Nivel;
+use App\Models\NivelesEducativos;
 use Illuminate\Http\Request;
 
 class NivelesController extends Controller
 {
     public function index()
     {
-        return Nivel::all();
+        return NivelesEducativos::all();
     }
 
     public function store(Request $request)
     {
         $data = $request->all();
-        $data['empresa_id'] = 1; // Ejemplo estático, ajustar según sea necesario
         $data['id_nivel_educativo'] = 1; // Ejemplo estático, ajustar según sea necesario
-        return Nivel::create($data);
+        return NivelesEducativos::create($data);
     }
 
-    public function update(Request $request, Nivel $nivel)
+    public function update(Request $request, NivelesEducativos $nivel)
     {
-        $nivel->update($request->all());
+        $data = $request->all();
+        $nivel = NivelesEducativos::find($data['id']);
+        $nivel->update($data);
         return $nivel;
     }
 
-    public function destroy(Nivel $nivel)
+    public function destroy(NivelesEducativos $nivel)
     {
         $nivel->delete();
         return response()->noContent();

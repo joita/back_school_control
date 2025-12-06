@@ -23,7 +23,9 @@ class PlanesController extends Controller
 
     public function update(Request $request, Plan $plan)
     {
-        $plan->update($request->all());
+        $data = $request->all();
+        $plan = Plan::find($data['id']);
+        $plan->update($data);
         return $plan;
     }
 

@@ -30,4 +30,8 @@ class EstudianteController extends Controller
         $estudiante->delete();
         return response()->noContent();
     }
+
+    public function show(){
+        return Estudiante::count();
+    }
 }
